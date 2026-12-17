@@ -7,7 +7,7 @@ FlowerStudios - versão Kivy para Android 4.4.4 (KitKat, API 19).
 - Sem servidor: mostra só as músicas offline.
 """
 
-import jsson
+import json
 import os
 import re
 import threading

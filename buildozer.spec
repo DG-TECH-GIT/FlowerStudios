@@ -18,6 +18,9 @@ android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.api = 19
 android.minapi = 19
 android.ndk = 17c
+# A branch principal do python-for-android exige NDK 25+.
+# Fixamos a versão de 2019, que aceita NDK 17c e API 19.
+p4a.branch = v2019.10.06
 android.archs = armeabi-v7a
 android.accept_sdk_license = True
 
