@@ -28,7 +28,7 @@ jobs:
       - name: Python e Buildozer
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install buildozer==1.5.0 cython==0.29.36
+          python3 -m pip install buildozer==1.0.3 cython==0.29.10
 
       - name: Gerar APK
         run: buildozer -v android debug
