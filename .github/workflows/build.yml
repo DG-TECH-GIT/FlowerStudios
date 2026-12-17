@@ -1,0 +1,40 @@
+name: Build APK (Android 4.4.4)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Código
+        uses: actions/checkout@v4
+
+      - name: Java 8 (exigido pelo SDK antigo)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Dependências do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip build-essential autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev \
+            automake libltdl-dev
+
+      - name: Python e Buildozer
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install buildozer==1.5.0 cython==0.29.36
+
+      - name: Gerar APK
+        run: buildozer -v android debug
+
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlowerStudios-4.4.4-apk
+          path: bin/*.apk
